@@ -1,0 +1,24 @@
+iRigen - End User License Agreement
+Copyright (c) 2026 ymMatyy. All rights reserved.
+
+1. Grant. You may install and use iRigen on computers you own or control,
+   including to produce music and other works, commercial or not.
+2. Your music. You keep all rights to the audio you process with iRigen.
+   No royalty or credit is owed for it.
+3. Restrictions. Without written permission from ymMatyy you may not sell,
+   rent, sublicense, redistribute, or publish modified versions of iRigen,
+   its source code, its artwork or its presets. You may not remove
+   copyright notices. Rights you have under applicable law or under the
+   third-party licenses below are not limited by this agreement.
+4. No warranty. iRigen is provided "as is", without warranty of any kind,
+   to the extent permitted by law.
+5. Liability. To the extent permitted by law, ymMatyy is not liable for any
+   loss of data, loss of profit or other damage arising from its use.
+6. Termination. This license ends if you break these terms. You must then
+   stop using iRigen and delete your copies.
+
+Third-party components (each under its own license)
+- JUCE framework, (c) Raw Material Software Limited: AGPLv3 or a JUCE
+  commercial license. https://juce.com
+- Titan One font: SIL Open Font License 1.1. https://openfontlicense.org
+- VST is a trademark of Steinberg Media Technologies GmbH.
