@@ -1,13 +1,35 @@
 name: Build Windows
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-2022
+    env:
+      VER: 0.6.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -B build
+      - run: cmake -B build -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
       - run: cmake --build build --config Release --parallel
+      - name: Build updater
+        shell: pwsh
+        run: |
+          "static class Build { public const string Version = `"$env:VER`"; public const string Repo = `"$env:GITHUB_REPOSITORY`"; }" | Set-Content build\Version.cs
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /out:build\iRigenUpdater.exe /r:System.Windows.Forms.dll installer\Updater.cs build\Version.cs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y }
+          & $iscc "/DAppVer=$env:VER" installer\iRigen.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
       - uses: actions/upload-artifact@v4
         with:
-          name: iRigen-VST3
-          path: build/iRigen_artefacts/Release/VST3/
+          name: iRigen-Setup
+          path: installer/Output/iRigen-Setup.exe
+      - name: Publish release
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$env:VER" installer/Output/iRigen-Setup.exe --title "iRigen $env:VER" --notes "Automatic build" --latest
